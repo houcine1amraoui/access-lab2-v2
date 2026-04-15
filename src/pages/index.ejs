@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <nav id="navbar">
+      <a href="/">Home</a>
+      <a href="/account">My Account</a>
+    </nav>
+
+    <div class="main">
+      <h1>Lab 2: Unprotected admin functionality with unpredictable URL</h1>
+      <p>
+        This lab has an unprotected admin panel. It's located at an
+        unpredictable location, but the location is disclosed somewhere in the
+        application.
+      </p>
+      <p>
+        Solve the lab by accessing the admin panel, and using it to delete the
+        <strong><%= users[1].username %>:<%= users[1].password %></strong> user
+        account
+      </p>
+    </div>
+    <br />
+
+    <script defer src="./js/script.js"></script>
+    <script>
+      // Simulating an admin check (In a real-world scenario, get this from a secure API or authentication system)
+      const isAdmin = false; // Change this to false to hide the Admin link
+
+      // Get the navbar element
+      const navbar = document.getElementById("navbar");
+      const adminUrl = `admin-<%= adminPanelString %>`; // EJS variable for admin panel URL
+
+      if (isAdmin) {
+        // Create the admin link
+        const adminLink = document.createElement("a");
+        adminLink.href = adminUrl;
+        adminLink.textContent = "Admin Panel";
+
+        // Append to the navbar
+        navbar.appendChild(adminLink);
+      }
+    </script>
+  </body>
+</html>
